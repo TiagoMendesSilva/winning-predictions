@@ -1,0 +1,17 @@
+[Unit]
+Description=Winning Predictions API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=winning
+Group=winning
+EnvironmentFile=/etc/winning-predictions/backend.env
+ExecStart=/usr/bin/java -XX:MaxRAMPercentage=75 -jar /opt/winning-predictions/app.jar
+Restart=on-failure
+RestartSec=10
+SuccessExitStatus=143
+
+[Install]
+WantedBy=multi-user.target

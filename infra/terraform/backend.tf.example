@@ -1,0 +1,9 @@
+terraform {
+  backend "s3" {
+    bucket         = "SEU-BUCKET-TFSTATE"
+    key            = "winning-predictions/prod/terraform.tfstate"
+    region         = "sa-east-1"
+    encrypt        = true
+    dynamodb_table = "winning-predictions-tf-lock"
+  }
+}

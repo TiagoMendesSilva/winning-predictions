@@ -1,0 +1,12 @@
+aws_region   = "sa-east-1"
+project_name = "winning-predictions"
+environment  = "prod"
+
+key_name = "winning-predictions-prod"
+ssh_cidr = "SEU_IP/32"
+
+db_instance_class = "db.t4g.small"
+db_multi_az       = true
+db_password       = "TROQUE_ESTA_SENHA_FORTE"
+
+domain_name = "api.seudominio.com"

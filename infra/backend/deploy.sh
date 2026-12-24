@@ -70,7 +70,7 @@ ENABLE_TLS="$5"
 LETSENCRYPT_EMAIL="$6"
 FORCE_NGINX_CONFIG="$7"
 
-if [[ ! -f "${ENV_FILE}" ]]; then
+if ! sudo test -f "${ENV_FILE}"; then
   echo "Environment file not found: ${ENV_FILE}" >&2
   echo "Create it from infra/backend/backend.env.example and fill the values first." >&2
   exit 1

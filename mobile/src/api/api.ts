@@ -1,8 +1,16 @@
 import axios from 'axios';
 import { getToken } from '../storage/token.storage';
 
+const baseURL =
+  process.env.EXPO_PUBLIC_API_URL ??
+  (__DEV__ ? 'http://192.168.15.8:8080' : undefined);
+
+if (!baseURL) {
+  throw new Error('EXPO_PUBLIC_API_URL não configurada para produção');
+}
+
 export const api = axios.create({
-  baseURL: 'http://192.168.15.8:8080'
+  baseURL
 });
 
 // Interceptor: adiciona o token em toda requisição automaticamente

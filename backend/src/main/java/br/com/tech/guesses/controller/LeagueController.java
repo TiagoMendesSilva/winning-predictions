@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -25,8 +26,11 @@ public class LeagueController {
     private final LeagueService leagueService;
 
     @PostMapping(value = "/sync")
-    public ResponseEntity<Void> sync() throws IOException, InterruptedException {
-        leagueService.syncLeagues();
+    public ResponseEntity<Void> sync(
+            @RequestParam(defaultValue = "71") Long leagueId,
+            @RequestParam(defaultValue = "2027") Integer season
+    ) throws IOException, InterruptedException {
+        leagueService.syncLeagues(leagueId, season);
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 

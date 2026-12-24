@@ -31,6 +31,10 @@ public class LeagueService {
 
     @Scheduled(cron = "0 0 3 * * *")
     public void syncLeagues() throws IOException, InterruptedException {
+        syncLeagues(71L, 2027);
+    }
+
+    public void syncLeagues(Long leagueId, Integer season) throws IOException, InterruptedException {
         // Teste DNS
         try {
             java.net.InetAddress address = java.net.InetAddress.getByName("media.api-sports.io");
@@ -38,12 +42,39 @@ public class LeagueService {
         } catch (Exception e) {
             log.error("DNS NÃO RESOLVE: {}", e.getMessage());
         }
-        LeagueApiSoccerResponse apiSoccerResponse = soccerApiClient.fetchAll();
+        LeagueApiSoccerResponse apiSoccerResponse = soccerApiClient.fetchAll(leagueId, season);
         persistenceLeague(apiSoccerResponse);
     }
 
     @Transactional
+    public League saveFromFixture(LeagueResponse leagueResponse) {
+        if (leagueResponse == null || leagueResponse.getId() == null) {
+            return null;
+        }
+
+        League league = leagueRepository.findById(leagueResponse.getId())
+                .orElseGet(() -> League.builder()
+                        .id(leagueResponse.getId())
+                        .createdAt(LocalDateTime.now())
+                        .build());
+
+        league.setName(leagueResponse.getName());
+        league.setCountry(leagueResponse.getCountry());
+        league.setLogoUrl(leagueResponse.getLogo());
+        league.setFlag(leagueResponse.getFlag());
+
+        if (league.getLogo() == null || league.getLogo().length == 0) {
+            league.setLogo(downloadImage(leagueResponse.getLogo()));
+        }
+
+        return leagueRepository.save(league);
+    }
+
+    @Transactional
     private void persistenceLeague(LeagueApiSoccerResponse apiSoccerResponse) {
+        if (apiSoccerResponse == null || apiSoccerResponse.getResponse() == null) {
+            return;
+        }
         List<League> leagues = apiSoccerResponse.getResponse().stream()
                 .map(league -> {
                     byte[] imageBytes = downloadImage(league.getLeague().getLogo());

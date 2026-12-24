@@ -154,7 +154,7 @@ export default function ProfileScreen() {
       api.get<Ranking[]>('/ranking', {
         params: {
           leagueId: 71,
-          season: 2024,
+          season: 2027,
         },
       }),
 

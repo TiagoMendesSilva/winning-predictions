@@ -22,8 +22,12 @@ public class FixtureController {
     private final FixtureService fixtureService;
 
     @GetMapping(value = "/sync")
-    public ResponseEntity<?> findAllByLeagueAndSeason() throws IOException, InterruptedException {
-        return ResponseEntity.ok(fixtureService.sync());
+    public ResponseEntity<?> findAllByLeagueAndSeason(
+            @RequestParam(defaultValue = "71") Long leagueId,
+            @RequestParam(defaultValue = "2027") Integer season,
+            @RequestParam(defaultValue = "FT-AET-PEN-1H-HT-2H-ET-BT-P-NS") String status
+    ) throws IOException, InterruptedException {
+        return ResponseEntity.ok(fixtureService.sync(leagueId, season, status));
     }
 
     @GetMapping(value = "/league/{leagueId}")

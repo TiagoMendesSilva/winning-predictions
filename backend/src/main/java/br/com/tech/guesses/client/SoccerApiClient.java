@@ -13,6 +13,8 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.ArrayList;
+import java.util.List;
 
 @RequiredArgsConstructor
 @Component
@@ -28,10 +30,22 @@ public class SoccerApiClient {
     private String apiFootballKey;
 
 
-    public LeagueApiSoccerResponse fetchAll() throws IOException, InterruptedException {
+    public LeagueApiSoccerResponse fetchAll(Long leagueId, Integer season) throws IOException, InterruptedException {
+        List<String> params = new ArrayList<>();
+        if (leagueId != null) {
+            params.add("id=" + leagueId);
+        }
+        if (season != null) {
+            params.add("season=" + season);
+        }
+
+        String uri = apiFootballUrl + "/leagues";
+        if (!params.isEmpty()) {
+            uri += "?" + String.join("&", params);
+        }
 
         HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(apiFootballUrl +"/leagues"))
+                .uri(URI.create(uri))
                 .header("x-apisports-key", apiFootballKey)
                 .header("Accept", "application/json")
                 .GET()
@@ -63,9 +77,25 @@ public class SoccerApiClient {
         );
     }
 
-    public FixtureApiSoccerResponse fetchFixtures() throws IOException, InterruptedException {
+    public FixtureApiSoccerResponse fetchFixtures(Long leagueId, Integer season, String status) throws IOException, InterruptedException {
+        List<String> params = new ArrayList<>();
+        if (leagueId != null) {
+            params.add("league=" + leagueId);
+        }
+        if (season != null) {
+            params.add("season=" + season);
+        }
+        if (status != null && !status.isBlank()) {
+            params.add("status=" + status.trim());
+        }
+
+        String uri = apiFootballUrl + "/fixtures";
+        if (!params.isEmpty()) {
+            uri += "?" + String.join("&", params);
+        }
+
         HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(apiFootballUrl + "/fixtures?league=71&season=2024"))
+                .uri(URI.create(uri))
                 .header("x-apisports-key", apiFootballKey)
                 .header("Accept", "application/json")
                 .GET()

@@ -112,7 +112,7 @@ export default function RankingScreen({ navigation }: Props) {
       const response = await api.get('/ranking', {
           params: {
             leagueId: 71,
-            season: 2024,
+            season: 2027,
           }
       });
       setRankingData(response.data);
@@ -252,7 +252,7 @@ export default function RankingScreen({ navigation }: Props) {
             </Text>
 
             <Text style={styles.season}>
-              2024
+              2027
             </Text>
           </View>
 

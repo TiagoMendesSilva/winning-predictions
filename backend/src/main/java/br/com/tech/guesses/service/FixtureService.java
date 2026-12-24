@@ -24,6 +24,7 @@ import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -35,18 +36,25 @@ public class FixtureService {
     private final SoccerApiClient soccerApiClient;
     private final FixtureRepository fixtureRepository;
     private final TeamService teamService;
+    private final LeagueService leagueService;
     private final FixtureBuilder fixtureBuilder;
     private final UserService userService;
     private final PredictionRepository predictionRepository;
 
     @Transactional
-    public FixtureApiSoccerResponse sync() throws IOException, InterruptedException {
+    public FixtureApiSoccerResponse sync(Long leagueId, Integer season, String status) throws IOException, InterruptedException {
 
-        FixtureApiSoccerResponse fixtureApiSoccerResponse = soccerApiClient.fetchFixtures();
+        FixtureApiSoccerResponse fixtureApiSoccerResponse = soccerApiClient.fetchFixtures(leagueId, season, status);
 
         if(fixtureApiSoccerResponse == null || fixtureApiSoccerResponse.getResponse() == null) {
             return FixtureApiSoccerResponse.builder().response(Collections.emptyList()).build();
         }
+
+        fixtureApiSoccerResponse.getResponse().stream()
+                .map(fixture -> fixture.getLeague())
+                .filter(Objects::nonNull)
+                .findFirst()
+                .ifPresent(leagueService::saveFromFixture);
 
         fixtureApiSoccerResponse.getResponse().forEach(this::saveTeams);
 

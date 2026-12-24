@@ -113,7 +113,7 @@ export default function HomeScreen({navigation}: Props) {
                     item.name === 'Serie A'
                       ? 'Brasileirão Série A'
                       : item.name,
-                  season: 2024,
+                  season: 2027,
                 })
               }
             >

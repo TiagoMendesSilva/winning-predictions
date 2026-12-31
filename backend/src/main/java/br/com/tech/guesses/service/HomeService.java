@@ -21,12 +21,19 @@ public class HomeService {
     private final LeagueRepository leagueRepository;
     private final FixtureRepository fixtureRepository;
 
+    private static final List<Long> HOME_LEAGUE_IDS = List.of(71L, 475L);
+
     @Transactional(readOnly = true)
     public List<HomeScreenLeagueResponse> findScreenHome() {
-         League league = leagueRepository.findById(71L).orElseThrow(() -> new RuntimeException("league not found"));
-//        return leagueRepository.findAllByOrderByNameAsc().stream().map(this::toResponse).toList();
+        List<League> leagues = leagueRepository.findByIdIn(HOME_LEAGUE_IDS);
 
-        return List.of(toResponse(league));
+        return HOME_LEAGUE_IDS.stream()
+                .map(id -> leagues.stream()
+                        .filter(league -> id.equals(league.getId()))
+                        .findFirst())
+                .flatMap(Optional::stream)
+                .map(this::toResponse)
+                .toList();
     }
 
     private HomeScreenLeagueResponse toResponse(League league) {

@@ -27,11 +27,12 @@ public class LeagueService {
     private final SoccerApiClient soccerApiClient;
     private final LeagueRepository leagueRepository;
 
-    private static final List<Long> LEAGUES_IDS =  List.of(1L, 13L, 71L, 73L);
+    private static final List<Long> LEAGUES_IDS =  List.of(1L, 13L, 71L, 73L, 475L);
 
     @Scheduled(cron = "0 0 3 * * *")
     public void syncLeagues() throws IOException, InterruptedException {
         syncLeagues(71L, 2027);
+        syncLeagues(475L, 2027);
     }
 
     public void syncLeagues(Long leagueId, Integer season) throws IOException, InterruptedException {

@@ -109,10 +109,7 @@ export default function HomeScreen({navigation}: Props) {
               onPress={() =>
                 navigation.navigate('ChampionshipFixtures', {
                   leagueId: item.id,
-                  leagueName:
-                    item.name === 'Serie A'
-                      ? 'Brasileirão Série A'
-                      : item.name,
+                  leagueName: getLeagueDisplayName(item.id, item.name),
                   season: 2027,
                 })
               }
@@ -137,9 +134,7 @@ export default function HomeScreen({navigation}: Props) {
 
               <View style={styles.cardContent}>
                 <Text style={styles.cardTitle}>
-                  {item.name === 'Serie A'
-                    ? 'Brasileirão Série A'
-                    : item.name}
+                  {getLeagueDisplayName(item.id, item.name)}
                 </Text>
                 {/*    
                 <Text style={styles.country}>
@@ -274,6 +269,14 @@ function MenuItem({
     </TouchableOpacity>
   );
 }
+
+const LEAGUE_DISPLAY_NAMES: Record<number, string> = {
+  71: 'Brasileirão Série A',
+  475: 'Paulista Série A1',
+};
+
+const getLeagueDisplayName = (id: number, name: string) =>
+  LEAGUE_DISPLAY_NAMES[id] ?? name;
 
 const formatDate = (date: string) => {
   return new Date(date).toLocaleString('pt-BR', {

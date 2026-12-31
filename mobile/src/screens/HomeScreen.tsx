@@ -16,6 +16,7 @@ import { Feather } from '@expo/vector-icons';
 import { api } from '../api/api';
 import { getHomeScreen } from '../api/soccer.api'
 import { HomeLeague } from '../types/HomeLeague';
+import { scaleFont as f, scaleSize as s } from '../theme/responsive';
 
 import { CompositeScreenProps } from '@react-navigation/native';
 import { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
@@ -71,7 +72,7 @@ export default function HomeScreen({navigation}: Props) {
       style={styles.container}
       resizeMode="cover"
     >
-      <SafeAreaView style={styles.safeArea}>
+      <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
         {/* HEADER */}
 
         <View style={styles.header}>
@@ -100,7 +101,7 @@ export default function HomeScreen({navigation}: Props) {
           data={leagues}
           keyExtractor={(item) => item.id.toString()}
           showsVerticalScrollIndicator={false}
-          contentContainerStyle={{ paddingBottom: 20 }}
+          contentContainerStyle={styles.listContent}
           renderItem={({ item }) => (
             <TouchableOpacity 
               style={styles.card}
@@ -159,10 +160,7 @@ export default function HomeScreen({navigation}: Props) {
                           resizeMode="contain"
                         />
 
-                        <Text
-                          style={styles.teamName}
-                          numberOfLines={2}
-                        >
+                        <Text style={styles.teamName}>
                           {item.nextFixture.homeTeam}
                         </Text>
 
@@ -186,10 +184,7 @@ export default function HomeScreen({navigation}: Props) {
                           resizeMode="contain"
                         />
 
-                        <Text
-                          style={styles.teamName}
-                          numberOfLines={2}
-                        >
+                        <Text style={styles.teamName}>
                           {item.nextFixture.awayTeam}
                         </Text>
 
@@ -316,8 +311,10 @@ const styles = StyleSheet.create({
   },
 
   title: {
+    flexShrink: 1,
     color: '#D4A64A',
-    fontSize: 30,
+    fontSize: f(30),
+    lineHeight: f(36),
     fontFamily: 'Cinzel_700Bold',
   },
 
@@ -325,7 +322,7 @@ const styles = StyleSheet.create({
     color: '#D4A64A',
     marginHorizontal: 20,
     marginVertical: 15,
-    fontSize: 18,
+    fontSize: f(18),
     fontFamily: 'Cinzel_700Bold',
   },
 
@@ -346,7 +343,7 @@ const styles = StyleSheet.create({
   },
 
   iconArea: {
-    width: 90,
+    width: s(90),
 
     backgroundColor: '#0D472F',
 
@@ -355,30 +352,32 @@ const styles = StyleSheet.create({
   },
 
   leagueLogo: {
-    width: 55,
-    height: 55,
+    width: s(55),
+    height: s(55),
   },
 
   cardContent: {
     flex: 1,
+    minWidth: 0,
     padding: 14,
   },
 
   cardTitle: {
     color: '#3A0D0D',
-    fontSize: 18,
+    fontSize: f(18),
+    lineHeight: f(23),
     fontFamily: 'Cinzel_700Bold',
   },
 
   country: {
     color: '#555',
-    fontSize: 14,
+    fontSize: f(14),
     marginTop: 6,
   },
 
   type: {
     color: '#777',
-    fontSize: 12,
+    fontSize: f(12),
     marginTop: 4,
   },
 
@@ -411,13 +410,13 @@ const styles = StyleSheet.create({
   },
   matchRow: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'flex-start',
     justifyContent: 'center',
     marginTop: 16,
   },  
   teamLogo: {
-    width: 48,
-    height: 48,
+    width: s(48),
+    height: s(48),
   },
 
   teamContainer: {
@@ -428,31 +427,44 @@ const styles = StyleSheet.create({
     marginTop: 12,
     textAlign: 'center',
     color: '#777',
-    fontSize: 12,
+    fontSize: f(12),
+    lineHeight: f(16),
   },
 
   vs: {
-    fontSize: 24,
+    fontSize: f(24),
+    lineHeight: f(29),
     color: '#3A0D0D',
     fontFamily: 'Cinzel_700Bold',
   },
   teamName: {
     marginTop: 8,
+    paddingHorizontal: 2,
     textAlign: 'center',
     color: '#3A0D0D',
-    fontSize: 11,
+    fontSize: f(11),
     fontFamily: 'Cinzel_700Bold',
-    lineHeight: 15,
+    lineHeight: f(16),
+    flexShrink: 1,
   },
 
   teamColumn: {
     flex: 1,
+    minWidth: 0,
     alignItems: 'center',
     justifyContent: 'flex-start',
   },
   centerColumn: {
-    width: 45,
+    width: s(45),
+    height: s(48),
     alignItems: 'center',
     justifyContent: 'center',
+  },
+
+  listContent: {
+    width: '100%',
+    maxWidth: 600,
+    alignSelf: 'center',
+    paddingBottom: 20,
   },
 });

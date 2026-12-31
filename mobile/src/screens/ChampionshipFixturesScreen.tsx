@@ -20,6 +20,7 @@ import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import { api } from '../api/api';
 import { ChampionshipsStackParamList } from '../types/Navigation';
+import { scaleFont as f, scaleSize as s } from '../theme/responsive';
 
 // Ajuste os nomes das rotas ao seu AppNavigator.
 /*
@@ -388,7 +389,7 @@ console.log(`Escudo carregado: ${teamName}`);
       <View style={styles.matchRow}>
         <View style={styles.teamColumn}>
           {renderTeamLogo(item, 'home')}
-          <Text style={styles.teamName} numberOfLines={2}>
+          <Text style={styles.teamName}>
             {item.homeTeam}
           </Text>
         </View>
@@ -405,7 +406,7 @@ console.log(`Escudo carregado: ${teamName}`);
 
         <View style={styles.teamColumn}>
           {renderTeamLogo(item, 'away')}
-          <Text style={styles.teamName} numberOfLines={2}>
+          <Text style={styles.teamName}>
             {item.awayTeam}
           </Text>
         </View>
@@ -450,7 +451,7 @@ console.log(`Escudo carregado: ${teamName}`);
         backgroundColor="#3A0D0D"
       />
 
-      <SafeAreaView style={styles.safeArea}>
+      <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
         {/* Cabeçalho do campeonato */}
         <View style={styles.header}>
           <TouchableOpacity
@@ -461,7 +462,7 @@ console.log(`Escudo carregado: ${teamName}`);
           </TouchableOpacity>
 
           <View style={styles.headerTitleContainer}>
-            <Text style={styles.title} numberOfLines={1}>
+            <Text style={styles.title}>
               {leagueName.toUpperCase()}
             </Text>
 
@@ -614,13 +615,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: 12,
+    paddingVertical: 8,
     borderBottomWidth: 1,
     borderBottomColor: '#8A5C22',
     backgroundColor: 'rgba(58, 13, 13, 0.82)',
   },
   headerButton: {
-    width: 38,
-    height: 44,
+    width: s(38),
+    height: s(44),
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -632,18 +634,21 @@ const styles = StyleSheet.create({
   title: {
     color: '#D4A64A',
     fontFamily: 'Cinzel_700Bold',
-    fontSize: 17,
+    fontSize: f(17),
+    lineHeight: f(22),
     textAlign: 'center',
   },
   season: {
     color: '#F3E3C1',
     fontFamily: 'Montserrat_500Medium',
-    fontSize: 14,
+    fontSize: f(14),
+    lineHeight: f(18),
     marginTop: 2,
+    textAlign: 'center',
   },
   tabs: {
     flexDirection: 'row',
-    minHeight: 48,
+    minHeight: 52,
     backgroundColor: 'rgba(58, 13, 13, 0.92)',
     borderBottomWidth: 1,
     borderBottomColor: '#8A5C22',
@@ -652,6 +657,8 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
+    paddingHorizontal: 2,
+    paddingVertical: 10,
     borderBottomWidth: 3,
     borderBottomColor: 'transparent',
   },
@@ -660,8 +667,10 @@ const styles = StyleSheet.create({
   },
   tabText: {
     color: '#C6A66A',
-    fontSize: 12,
+    fontSize: f(11),
+    lineHeight: f(15),
     fontFamily: 'Montserrat_500Medium',
+    textAlign: 'center',
   },
   activeTabText: {
     color: '#F3D17A',
@@ -676,13 +685,17 @@ const styles = StyleSheet.create({
     paddingBottom: 7,
   },
   sectionTitle: {
+    flex: 1,
     color: '#D4A64A',
-    fontSize: 13,
+    fontSize: f(13),
+    lineHeight: f(18),
     fontFamily: 'Cinzel_700Bold',
   },
   fixtureCount: {
     color: '#F3E3C1',
-    fontSize: 11,
+    fontSize: f(11),
+    lineHeight: f(15),
+    marginLeft: 8,
   },
   dayHeader: {
     paddingHorizontal: 17,
@@ -691,10 +704,13 @@ const styles = StyleSheet.create({
   },
   dayTitle: {
     color: '#E5C47A',
-    fontSize: 11,
+    fontSize: f(11),
     fontFamily: 'Montserrat_500Medium',
   },
   listContent: {
+    width: '100%',
+    maxWidth: 600,
+    alignSelf: 'center',
     paddingBottom: 12,
   },
   matchCard: {
@@ -714,9 +730,11 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   matchDate: {
+    flexShrink: 1,
     color: '#4B3B2A',
     fontFamily: 'Montserrat_500Medium',
-    fontSize: 11,
+    fontSize: f(11),
+    lineHeight: f(15),
   },
   liveIndicator: {
     flexDirection: 'row',
@@ -731,65 +749,72 @@ const styles = StyleSheet.create({
   },
   liveText: {
     color: '#B51F25',
-    fontSize: 10,
+    fontSize: f(10),
     fontFamily: 'Montserrat_500Medium',
   },
   matchRow: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'flex-start',
     minHeight: 62,
-    marginTop: 3,
+    marginTop: 6,
   },
   teamColumn: {
     flex: 1,
     minWidth: 0,
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'flex-start',
   },
   teamLogo: {
-    width: 34,
-    height: 34,
+    width: s(34),
+    height: s(34),
   },
   logoPlaceholder: {
-    width: 34,
-    height: 34,
+    width: s(34),
+    height: s(34),
     alignItems: 'center',
     justifyContent: 'center',
   },
   teamName: {
     color: '#3A0D0D',
     fontFamily: 'Montserrat_500Medium',
-    fontSize: 10,
+    fontSize: f(10),
+    lineHeight: f(13),
     textAlign: 'center',
-    marginTop: 3,
+    marginTop: 5,
+    paddingHorizontal: 2,
+    flexShrink: 1,
   },
   centerColumn: {
-    width: 32,
+    width: s(32),
+    height: s(34),
     alignItems: 'center',
     justifyContent: 'center',
   },
   vs: {
     color: '#3A0D0D',
     fontFamily: 'Cinzel_700Bold',
-    fontSize: 13,
+    fontSize: f(13),
+    lineHeight: f(17),
   },
   score: {
     color: '#3A0D0D',
     fontFamily: 'Cinzel_700Bold',
-    fontSize: 14,
+    fontSize: f(14),
+    lineHeight: f(18),
   },
   predictionColumn: {
-    width: 90,
+    width: s(94),
+    alignSelf: 'center',
     alignItems: 'flex-end',
     justifyContent: 'center',
   },
   predictionBadge: {
-    minHeight: 30,
+    minHeight: 34,
     width: '100%',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 3,
-    paddingVertical: 4,
+    paddingHorizontal: 4,
+    paddingVertical: 6,
     borderRadius: 4,
     borderWidth: 1,
   },
@@ -807,7 +832,8 @@ const styles = StyleSheet.create({
   },
   predictionText: {
     color: '#FFFFFF',
-    fontSize: 8,
+    fontSize: f(9),
+    lineHeight: f(12),
     fontFamily: 'Montserrat_500Medium',
     textAlign: 'center',
   },
@@ -832,7 +858,7 @@ const styles = StyleSheet.create({
   retryText: {
     color: '#3A0D0D',
     fontFamily: 'Montserrat_500Medium',
-    fontSize: 12,
+    fontSize: f(12),
   },
   emptyContainer: {
     alignItems: 'center',
@@ -858,7 +884,7 @@ const styles = StyleSheet.create({
   },
   menuLabel: {
     color: '#D4A64A',
-    fontSize: 10,
+    fontSize: f(10),
     marginTop: 4,
   },
   */

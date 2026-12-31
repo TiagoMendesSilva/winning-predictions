@@ -7,6 +7,7 @@ import { ActivityIndicator, View } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 
 import { useAuth } from '../context/AuthContext';
+import { scaleFont as f, scaleSize as s } from '../theme/responsive';
 
 import LoginScreen from '../screens/LoginScreen';
 import HomeScreen from '../screens/HomeScreen';
@@ -71,19 +72,26 @@ function MainTabNavigator() {
 
         // Distribui igualmente o espaço entre as quatro abas
         tabBarStyle: {
-          height: 75 + insets.bottom,
-          paddingTop: 6,
-          paddingBottom: Math.max(insets.bottom, 6),
+          height: s(84) + insets.bottom,
+          paddingTop: s(8),
+          paddingBottom: Math.max(insets.bottom, s(8)),
           backgroundColor: '#3A0D0D',
           borderTopColor: '#8A5C22',
           borderTopWidth: 1,
         },
 
+        tabBarItemStyle: {
+          paddingHorizontal: 2,
+          paddingVertical: 4,
+        },
+
         // Exibe os nomes completos
         tabBarLabelStyle: {
-          fontSize: 10,
+          fontSize: f(10),
+          lineHeight: f(14),
           fontFamily: 'Montserrat_500Medium',
           includeFontPadding: false,
+          textAlign: 'center',
         },
 
         tabBarAllowFontScaling: false,

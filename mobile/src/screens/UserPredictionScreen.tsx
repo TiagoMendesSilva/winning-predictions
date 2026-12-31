@@ -23,6 +23,7 @@ import { api } from '../api/api';
 import { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 
 import { MainTabParamList } from '../types/Navigation';
+import { scaleFont as f, scaleSize as s } from '../theme/responsive';
 
 type Props = BottomTabScreenProps<
   MainTabParamList,
@@ -256,7 +257,7 @@ export default function UserPredictionScreen({}: Props) {
               color="#A87531"
             />
 
-            <Text style={styles.leagueName} numberOfLines={1}>
+            <Text style={styles.leagueName}>
               {item.leagueName || `Partida #${item.fixtureId}`}
             </Text>
           </View>
@@ -291,7 +292,7 @@ export default function UserPredictionScreen({}: Props) {
           <View style={styles.team}>
             {renderTeamLogo(item.homeTeamLogo, homeTeam)}
 
-            <Text style={styles.teamName} numberOfLines={2}>
+            <Text style={styles.teamName}>
               {homeTeam.toUpperCase()}
             </Text>
           </View>
@@ -303,7 +304,7 @@ export default function UserPredictionScreen({}: Props) {
           <View style={styles.team}>
             {renderTeamLogo(item.awayTeamLogo, awayTeam)}
 
-            <Text style={styles.teamName} numberOfLines={2}>
+            <Text style={styles.teamName}>
               {awayTeam.toUpperCase()}
             </Text>
           </View>
@@ -443,7 +444,7 @@ export default function UserPredictionScreen({}: Props) {
         backgroundColor="#3A0D0D"
       />
 
-      <SafeAreaView style={styles.safeArea}>
+      <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
         {/* Cabeçalho */}
         <View style={styles.header}>
           <View style={styles.headerIcon}>
@@ -556,13 +557,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 16,
+    paddingVertical: 10,
     borderBottomWidth: 1,
     borderBottomColor: 'rgba(212, 166, 74, 0.25)',
   },
 
   headerIcon: {
-    width: 42,
-    height: 42,
+    width: s(42),
+    height: s(42),
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
@@ -578,19 +580,21 @@ const styles = StyleSheet.create({
   headerTitle: {
     color: '#D4A64A',
     fontFamily: 'Cinzel_700Bold',
-    fontSize: 17,
+    fontSize: f(17),
+    lineHeight: f(22),
   },
 
   headerSubtitle: {
     color: '#F3E3C1',
     fontFamily: 'Montserrat_500Medium',
-    fontSize: 10,
+    fontSize: f(10),
+    lineHeight: f(14),
     marginTop: 3,
   },
 
   refreshButton: {
-    width: 42,
-    height: 42,
+    width: s(42),
+    height: s(42),
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -609,8 +613,8 @@ const styles = StyleSheet.create({
   },
 
   summaryIcon: {
-    width: 42,
-    height: 42,
+    width: s(42),
+    height: s(42),
     borderRadius: 21,
     alignItems: 'center',
     justifyContent: 'center',
@@ -624,13 +628,15 @@ const styles = StyleSheet.create({
   summaryNumber: {
     color: '#3A0D0D',
     fontFamily: 'Cinzel_700Bold',
-    fontSize: 21,
+    fontSize: f(21),
+    lineHeight: f(26),
   },
 
   summaryLabel: {
     color: '#76552B',
     fontFamily: 'Montserrat_500Medium',
-    fontSize: 10,
+    fontSize: f(10),
+    lineHeight: f(14),
   },
 
   scrollView: {
@@ -638,6 +644,9 @@ const styles = StyleSheet.create({
   },
 
   listContent: {
+    width: '100%',
+    maxWidth: 600,
+    alignSelf: 'center',
     paddingHorizontal: 12,
     paddingTop: 3,
     paddingBottom: 25,
@@ -670,11 +679,13 @@ const styles = StyleSheet.create({
     flex: 1,
     color: '#3A0D0D',
     fontFamily: 'Cinzel_700Bold',
-    fontSize: 12,
+    fontSize: f(12),
+    lineHeight: f(17),
     marginLeft: 6,
   },
 
   statusBadge: {
+    flexShrink: 0,
     paddingHorizontal: 9,
     paddingVertical: 5,
     borderRadius: 5,
@@ -683,7 +694,9 @@ const styles = StyleSheet.create({
   statusText: {
     color: '#F3E3C1',
     fontFamily: 'Montserrat_500Medium',
-    fontSize: 8,
+    fontSize: f(8),
+    lineHeight: f(11),
+    textAlign: 'center',
   },
 
   dateContainer: {
@@ -695,13 +708,14 @@ const styles = StyleSheet.create({
   matchDate: {
     color: '#76552B',
     fontFamily: 'Montserrat_500Medium',
-    fontSize: 10,
+    fontSize: f(10),
+    lineHeight: f(14),
     marginLeft: 6,
   },
 
   teamsContainer: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'flex-start',
     justifyContent: 'space-between',
     paddingTop: 20,
     paddingBottom: 18,
@@ -709,17 +723,18 @@ const styles = StyleSheet.create({
 
   team: {
     flex: 1,
+    minWidth: 0,
     alignItems: 'center',
   },
 
   teamLogo: {
-    width: 55,
-    height: 55,
+    width: s(55),
+    height: s(55),
   },
 
   logoPlaceholder: {
-    width: 55,
-    height: 55,
+    width: s(55),
+    height: s(55),
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -727,19 +742,25 @@ const styles = StyleSheet.create({
   teamName: {
     color: '#3A0D0D',
     fontFamily: 'Cinzel_700Bold',
-    fontSize: 10,
+    fontSize: f(10),
+    lineHeight: f(14),
     textAlign: 'center',
     marginTop: 7,
+    paddingHorizontal: 2,
+    flexShrink: 1,
   },
 
   versusContainer: {
+    height: s(55),
+    justifyContent: 'center',
     paddingHorizontal: 12,
   },
 
   versus: {
     color: '#A87531',
     fontFamily: 'Cinzel_700Bold',
-    fontSize: 17,
+    fontSize: f(17),
+    lineHeight: f(22),
   },
 
   scorePanel: {
@@ -759,26 +780,30 @@ const styles = StyleSheet.create({
   scoreLabel: {
     color: '#76552B',
     fontFamily: 'Montserrat_500Medium',
-    fontSize: 9,
+    fontSize: f(9),
+    lineHeight: f(13),
+    textAlign: 'center',
   },
 
   predictionScore: {
     color: '#3A0D0D',
     fontFamily: 'Cinzel_700Bold',
-    fontSize: 25,
+    fontSize: f(25),
+    lineHeight: f(30),
     marginTop: 3,
   },
 
   resultScore: {
     color: '#0D472F',
     fontFamily: 'Cinzel_700Bold',
-    fontSize: 25,
+    fontSize: f(25),
+    lineHeight: f(30),
     marginTop: 3,
   },
 
   scoreDivider: {
     width: 1,
-    height: 40,
+    height: s(40),
     backgroundColor: '#C48D2A',
   },
 
@@ -792,7 +817,8 @@ const styles = StyleSheet.create({
   createdAt: {
     color: '#76552B',
     fontFamily: 'Montserrat_500Medium',
-    fontSize: 9,
+    fontSize: f(9),
+    lineHeight: f(13),
     marginLeft: 5,
   },
 
@@ -805,7 +831,8 @@ const styles = StyleSheet.create({
   loadingText: {
     color: '#D4A64A',
     fontFamily: 'Cinzel_700Bold',
-    fontSize: 12,
+    fontSize: f(12),
+    lineHeight: f(17),
     marginTop: 15,
   },
 
@@ -824,7 +851,8 @@ const styles = StyleSheet.create({
   emptyTitle: {
     color: '#D4A64A',
     fontFamily: 'Cinzel_700Bold',
-    fontSize: 14,
+    fontSize: f(14),
+    lineHeight: f(19),
     textAlign: 'center',
     marginTop: 15,
   },
@@ -832,8 +860,8 @@ const styles = StyleSheet.create({
   emptyDescription: {
     color: '#F3E3C1',
     fontFamily: 'Montserrat_500Medium',
-    fontSize: 11,
-    lineHeight: 19,
+    fontSize: f(11),
+    lineHeight: f(19),
     textAlign: 'center',
     marginTop: 12,
   },
@@ -842,8 +870,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    minHeight: 42,
+    minHeight: s(42),
     paddingHorizontal: 20,
+    paddingVertical: 8,
     marginTop: 22,
     borderWidth: 1,
     borderColor: '#C48D2A',
@@ -854,7 +883,8 @@ const styles = StyleSheet.create({
   retryButtonText: {
     color: '#F3E3C1',
     fontFamily: 'Cinzel_700Bold',
-    fontSize: 11,
+    fontSize: f(11),
+    lineHeight: f(16),
     marginLeft: 8,
   },
 });

@@ -25,6 +25,7 @@ import { api } from '../api/api';
 import { Prediction } from '../api/soccer.api';
 
 import { useAuth } from '../context/AuthContext';
+import { scaleFont as f, scaleSize as s } from '../theme/responsive';
 
 // ==========================================
 // INTERFACE DO USUÁRIO
@@ -586,17 +587,19 @@ const styles = StyleSheet.create({
   },
 
   header: {
-    height: 43,
+    minHeight: 43,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     position: 'relative',
+    paddingVertical: 8,
   },
 
   headerTitle: {
     color: '#D4A64A',
-    fontFamily: 'Cinzel-Bold',
-    fontSize: 19,
+    fontFamily: 'Cinzel_700Bold',
+    fontSize: f(19),
+    lineHeight: f(25),
     letterSpacing: 1,
   },
 
@@ -607,6 +610,9 @@ const styles = StyleSheet.create({
   },
 
   scrollContent: {
+    width: '100%',
+    maxWidth: 600,
+    alignSelf: 'center',
     paddingHorizontal: 9,
     paddingTop: 2,
     paddingBottom: 18,
@@ -631,9 +637,9 @@ const styles = StyleSheet.create({
   },
 
   avatarContainer: {
-    width: 76,
-    height: 76,
-    borderRadius: 40,
+    width: s(76),
+    height: s(76),
+    borderRadius: s(40),
     borderWidth: 2,
     borderColor: '#B78335',
     padding: 3,
@@ -661,29 +667,33 @@ const styles = StyleSheet.create({
 
   userName: {
     color: '#1D160E',
-    fontFamily: 'Montserrat-Medium',
-    fontSize: 14,
+    fontFamily: 'Montserrat_500Medium',
+    fontSize: f(14),
+    lineHeight: f(19),
     fontWeight: 'bold',
     marginBottom: 3,
   },
 
   userEmail: {
     color: '#241C14',
-    fontFamily: 'Montserrat-Medium',
-    fontSize: 11,
+    fontFamily: 'Montserrat_500Medium',
+    fontSize: f(11),
+    lineHeight: f(15),
     marginBottom: 7,
   },
 
   memberLabel: {
     color: '#241C14',
-    fontFamily: 'Montserrat-Medium',
-    fontSize: 10,
+    fontFamily: 'Montserrat_500Medium',
+    fontSize: f(10),
+    lineHeight: f(14),
   },
 
   memberDate: {
     color: '#241C14',
-    fontFamily: 'Montserrat-Medium',
-    fontSize: 10,
+    fontFamily: 'Montserrat_500Medium',
+    fontSize: f(10),
+    lineHeight: f(14),
     marginTop: 2,
   },
 
@@ -697,8 +707,9 @@ const styles = StyleSheet.create({
 
   sectionTitle: {
     color: '#3A2A16',
-    fontFamily: 'Cinzel-Bold',
-    fontSize: 12,
+    fontFamily: 'Cinzel_700Bold',
+    fontSize: f(12),
+    lineHeight: f(16),
     marginBottom: 8,
   },
 
@@ -716,21 +727,23 @@ const styles = StyleSheet.create({
 
   statisticValue: {
     color: '#21180F',
-    fontFamily: 'Cinzel-Bold',
-    fontSize: 22,
+    fontFamily: 'Cinzel_700Bold',
+    fontSize: f(22),
+    lineHeight: f(28),
   },
 
   statisticLabel: {
     color: '#352719',
-    fontFamily: 'Montserrat-Medium',
-    fontSize: 8,
+    fontFamily: 'Montserrat_500Medium',
+    fontSize: f(8),
+    lineHeight: f(11),
     fontWeight: 'bold',
     marginTop: 2,
     textAlign: 'center',
   },
 
   statisticDivider: {
-    height: 40,
+    height: s(40),
     width: 1,
     backgroundColor: '#C99A50',
   },
@@ -745,6 +758,7 @@ const styles = StyleSheet.create({
     minHeight: 35,
     flexDirection: 'row',
     alignItems: 'center',
+    paddingVertical: 6,
     borderBottomWidth: 0.7,
     borderBottomColor: '#D9C49B',
   },
@@ -752,21 +766,24 @@ const styles = StyleSheet.create({
   menuText: {
     flex: 1,
     color: '#21180F',
-    fontFamily: 'Montserrat-Medium',
-    fontSize: 11,
+    fontFamily: 'Montserrat_500Medium',
+    fontSize: f(11),
+    lineHeight: f(15),
     marginLeft: 12,
   },
 
   logoutButton: {
-    height: 37,
+    minHeight: 37,
     flexDirection: 'row',
     alignItems: 'center',
+    paddingVertical: 6,
   },
 
   logoutText: {
     color: '#C62828',
-    fontFamily: 'Montserrat-Medium',
-    fontSize: 11,
+    fontFamily: 'Montserrat_500Medium',
+    fontSize: f(11),
+    lineHeight: f(15),
     fontWeight: 'bold',
     marginLeft: 12,
   },
@@ -779,8 +796,9 @@ const styles = StyleSheet.create({
 
   loadingText: {
     color: '#D4A64A',
-    fontFamily: 'Montserrat-Medium',
-    fontSize: 13,
+    fontFamily: 'Montserrat_500Medium',
+    fontSize: f(13),
+    lineHeight: f(18),
     marginTop: 14,
   },
 
@@ -795,8 +813,9 @@ const styles = StyleSheet.create({
 
   retryText: {
     color: '#D4A64A',
-    fontFamily: 'Montserrat-Medium',
-    fontSize: 12,
+    fontFamily: 'Montserrat_500Medium',
+    fontSize: f(12),
+    lineHeight: f(17),
   },
 
 });

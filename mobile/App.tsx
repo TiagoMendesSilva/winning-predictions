@@ -5,6 +5,7 @@ import {
   Cinzel_600SemiBold,
   Cinzel_700Bold
 } from '@expo-google-fonts/cinzel';
+import { Montserrat_500Medium } from '@expo-google-fonts/montserrat';
 /*
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View } from 'react-native';
@@ -22,7 +23,8 @@ export default function App() {
    const [fontsLoaded] = useFonts({
     Cinzel_400Regular,
     Cinzel_600SemiBold,
-    Cinzel_700Bold
+    Cinzel_700Bold,
+    Montserrat_500Medium,
   });
 
   if (!fontsLoaded) {

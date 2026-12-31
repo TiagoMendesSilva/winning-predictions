@@ -9,6 +9,7 @@ import {
 } from 'react-native';
 
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { scaleFont as f } from '../theme/responsive';
 
 import { useFonts } from '@expo-google-fonts/cinzel';
 import {
@@ -180,12 +181,16 @@ const styles = StyleSheet.create({
 
   logo: {
     width: '110%',
+    maxWidth: 480,
     height: undefined,
     aspectRatio: 1
   },
 
   content: {
     flex: 1,
+    width: '100%',
+    maxWidth: 480,
+    alignSelf: 'center',
     alignItems: 'center',
     paddingHorizontal: 24,
     justifyContent: 'space-between',
@@ -195,9 +200,9 @@ const styles = StyleSheet.create({
 
   title: {
     color: '#F3D38A',
-    fontSize: 28,
+    fontSize: f(28),
     textAlign: 'center',
-    lineHeight: 36,
+    lineHeight: f(36),
     letterSpacing: 1,
     fontFamily: 'Cinzel_700Bold',
 
@@ -211,9 +216,9 @@ const styles = StyleSheet.create({
 
   subtitle: {
     color: '#FFFFFF',
-    fontSize: 15,
+    fontSize: f(15),
     textAlign: 'center',
-    lineHeight: 22,
+    lineHeight: f(22),
     marginBottom: 40,
     fontFamily: 'Montserrat_500Medium',
   },
@@ -250,9 +255,11 @@ const styles = StyleSheet.create({
 
   googleButtonText: {
     color: '#FFF',
-    fontSize: 18,
+    fontSize: f(18),
+    lineHeight: f(24),
     letterSpacing: 1,
     fontFamily: 'Cinzel_600SemiBold',
+    textAlign: 'center',
   },  
 
   safeArea: {
@@ -277,6 +284,7 @@ const styles = StyleSheet.create({
 
   dividerText: {
     color: '#D4A64A',
+    lineHeight: f(16),
     marginHorizontal: 10,
   },
   termsContainer: {
@@ -289,8 +297,8 @@ const styles = StyleSheet.create({
 
   terms: {
     color: '#D7C9A3',
-    fontSize: 10,
-    lineHeight: 15,
+    fontSize: f(10),
+    lineHeight: f(15),
     flex: 1
   },
 });

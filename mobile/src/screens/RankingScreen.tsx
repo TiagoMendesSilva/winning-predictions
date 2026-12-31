@@ -17,6 +17,7 @@ import { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 
 import { MainTabParamList } from '../types/Navigation';
 import { api } from '../api/api';
+import { scaleFont as f, scaleSize as s } from '../theme/responsive';
 
 type Props = BottomTabScreenProps<
   MainTabParamList,
@@ -184,7 +185,6 @@ export default function RankingScreen({ navigation }: Props) {
 
         <View style={styles.playerColumn}>
           <Text
-            numberOfLines={1}
             style={[
               styles.playerName,
               item.currentUser && styles.currentUserText,
@@ -338,7 +338,7 @@ export default function RankingScreen({ navigation }: Props) {
 
 const styles = StyleSheet.create({
   backButton: {
-    width: 38,
+    width: s(38),
     alignItems: 'flex-start',
     justifyContent: 'center',
   },
@@ -358,11 +358,12 @@ const styles = StyleSheet.create({
   // Cabeçalho
 
   header: {
-    height: 76,
+    minHeight: 76,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: 10,
+    paddingVertical: 8,
   },
 
   headerTitle: {
@@ -373,15 +374,18 @@ const styles = StyleSheet.create({
   leagueName: {
     color: '#F4C542',
     fontFamily: 'Cinzel_700Bold',
-    fontSize: 16,
+    fontSize: f(16),
+    lineHeight: f(21),
     textAlign: 'center',
   },
 
   season: {
     color: '#F3E3C1',
     fontFamily: 'Montserrat_500Medium',
-    fontSize: 13,
+    fontSize: f(13),
+    lineHeight: f(18),
     marginTop: 2,
+    textAlign: 'center',
   },
 
   // Tabela
@@ -398,19 +402,21 @@ const styles = StyleSheet.create({
   },
 
   tableHeader: {
-    height: 40,
+    minHeight: 40,
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: '#E9D5A9',
     borderBottomWidth: 1,
     borderBottomColor: '#C9AC75',
     paddingHorizontal: 10,
+    paddingVertical: 8,
   },
 
   columnHeader: {
     color: '#17110B',
     fontFamily: 'Montserrat_500Medium',
-    fontSize: 10,
+    fontSize: f(10),
+    lineHeight: f(14),
     textAlign: 'center',
   },
 
@@ -442,6 +448,9 @@ const styles = StyleSheet.create({
   // Jogadores
 
   listContent: {
+    width: '100%',
+    maxWidth: 600,
+    alignSelf: 'center',
     paddingBottom: 5,
   },
 
@@ -450,6 +459,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 10,
+    paddingVertical: 8,
     borderBottomWidth: 1,
     borderBottomColor: '#D7C49B',
   },
@@ -464,13 +474,16 @@ const styles = StyleSheet.create({
   playerName: {
     color: '#17110B',
     fontFamily: 'Montserrat_500Medium',
-    fontSize: 11,
+    fontSize: f(11),
+    lineHeight: f(15),
+    flexShrink: 1,
   },
 
   playerValue: {
     color: '#17110B',
     fontFamily: 'Montserrat_500Medium',
-    fontSize: 12,
+    fontSize: f(12),
+    lineHeight: f(16),
   },
 
   currentUserText: {
@@ -480,8 +493,8 @@ const styles = StyleSheet.create({
   // Medalhas
 
   medal: {
-    width: 23,
-    height: 23,
+    width: s(23),
+    height: s(23),
     borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',
@@ -504,19 +517,20 @@ const styles = StyleSheet.create({
   medalText: {
     color: '#FFFFFF',
     fontFamily: 'Montserrat_500Medium',
-    fontSize: 12,
+    fontSize: f(12),
   },
 
   positionText: {
     color: '#17110B',
     fontFamily: 'Montserrat_500Medium',
-    fontSize: 13,
+    fontSize: f(13),
   },
 
   demoNotice: {
     color: '#D4A64A',
     fontFamily: 'Montserrat_500Medium',
-    fontSize: 9,
+    fontSize: f(9),
+    lineHeight: f(13),
     textAlign: 'center',
     paddingVertical: 4,
   },

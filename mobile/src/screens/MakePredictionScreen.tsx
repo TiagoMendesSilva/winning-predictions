@@ -9,7 +9,8 @@ import {
   TouchableOpacity,
   StyleSheet,
   StatusBar,
-  Alert
+  Alert,
+  ScrollView,
 } from 'react-native';
 
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -18,6 +19,7 @@ import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { api } from '../api/api';
 
 import { ChampionshipsStackParamList } from '../types/Navigation';
+import { scaleFont as f, scaleSize as s } from '../theme/responsive';
 
 /*
 type RootStackParamList = {
@@ -352,7 +354,12 @@ export default function MakePredictionScreen({
         backgroundColor="#3A0D0D"
       />
 
-      <SafeAreaView style={styles.safeArea}>
+      <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
+        <ScrollView
+          style={styles.scrollView}
+          contentContainerStyle={styles.scrollContent}
+          showsVerticalScrollIndicator={false}
+        >
         <View style={styles.header}>
           <TouchableOpacity
             onPress={() => navigation.goBack()}
@@ -367,7 +374,7 @@ export default function MakePredictionScreen({
           </TouchableOpacity>
 
           <View style={styles.headerContent}>
-            <Text style={styles.leagueName} numberOfLines={1}>
+            <Text style={styles.leagueName}>
               {leagueName.toUpperCase()}
             </Text>
 
@@ -380,7 +387,7 @@ export default function MakePredictionScreen({
         <View style={styles.teamsContainer}>
           <View style={styles.team}>
             {renderTeamLogo(homeTeamLogo, homeTeam)}
-            <Text style={styles.teamName} numberOfLines={2}>
+            <Text style={styles.teamName}>
               {homeTeam.toUpperCase()}
             </Text>
           </View>
@@ -389,7 +396,7 @@ export default function MakePredictionScreen({
 
           <View style={styles.team}>
             {renderTeamLogo(awayTeamLogo, awayTeam)}
-            <Text style={styles.teamName} numberOfLines={2}>
+            <Text style={styles.teamName}>
               {awayTeam.toUpperCase()}
             </Text>
           </View>
@@ -462,6 +469,7 @@ export default function MakePredictionScreen({
             Prazo encerra 10 min antes da partida
           </Text>
         </View>
+        </ScrollView>
       </SafeAreaView>
     </ImageBackground>
   );
@@ -475,15 +483,25 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
   },
+  scrollView: {
+    flex: 1,
+  },
+  scrollContent: {
+    flexGrow: 1,
+    width: '100%',
+    maxWidth: 600,
+    alignSelf: 'center',
+  },
   header: {
     minHeight: 65,
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 12,
+    paddingVertical: 8,
   },
   backButton: {
-    width: 38,
-    height: 44,
+    width: s(38),
+    height: s(44),
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -495,18 +513,21 @@ const styles = StyleSheet.create({
   leagueName: {
     color: '#D4A64A',
     fontFamily: 'Cinzel_700Bold',
-    fontSize: 16,
+    fontSize: f(16),
+    lineHeight: f(21),
     textAlign: 'center',
   },
   matchDate: {
     color: '#F3E3C1',
     fontFamily: 'Montserrat_500Medium',
-    fontSize: 12,
+    fontSize: f(12),
+    lineHeight: f(16),
     marginTop: 4,
+    textAlign: 'center',
   },
   teamsContainer: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'flex-start',
     justifyContent: 'space-evenly',
     paddingHorizontal: 12,
     paddingTop: 10,
@@ -514,30 +535,36 @@ const styles = StyleSheet.create({
   },
   team: {
     flex: 1,
+    minWidth: 0,
     alignItems: 'center',
   },
   teamLogo: {
-    width: 76,
-    height: 76,
+    width: s(76),
+    height: s(76),
   },
   logoPlaceholder: {
-    width: 76,
-    height: 76,
+    width: s(76),
+    height: s(76),
     alignItems: 'center',
     justifyContent: 'center',
   },
   teamName: {
     color: '#F3E3C1',
     fontFamily: 'Cinzel_700Bold',
-    fontSize: 13,
+    fontSize: f(13),
+    lineHeight: f(18),
     textAlign: 'center',
     marginTop: 8,
+    paddingHorizontal: 4,
+    flexShrink: 1,
   },
   versus: {
     color: '#D4A64A',
     fontFamily: 'Cinzel_700Bold',
-    fontSize: 18,
+    fontSize: f(18),
+    lineHeight: f(22),
     marginHorizontal: 10,
+    marginTop: 27,
   },
   predictionPanel: {
     marginHorizontal: 5,
@@ -552,7 +579,8 @@ const styles = StyleSheet.create({
   panelTitle: {
     color: '#3A0D0D',
     fontFamily: 'Cinzel_700Bold',
-    fontSize: 15,
+    fontSize: f(15),
+    lineHeight: f(20),
     textAlign: 'center',
     marginBottom: 20,
   },
@@ -567,7 +595,7 @@ const styles = StyleSheet.create({
   },
   scoreBox: {
     width: '88%',
-    height: 58,
+    height: s(58),
     borderWidth: 1,
     borderColor: '#A87531',
     borderRadius: 7,
@@ -578,7 +606,7 @@ const styles = StyleSheet.create({
   scoreText: {
     color: '#24180F',
     fontFamily: 'Cinzel_700Bold',
-    fontSize: 34,
+    fontSize: f(34),
   },
   adjustmentRow: {
     flexDirection: 'row',
@@ -586,8 +614,8 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
   adjustButton: {
-    width: 43,
-    height: 32,
+    width: s(43),
+    height: s(32),
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
@@ -598,12 +626,14 @@ const styles = StyleSheet.create({
   scoreVersus: {
     color: '#3A0D0D',
     fontFamily: 'Cinzel_700Bold',
-    fontSize: 18,
+    fontSize: f(18),
     marginHorizontal: 8,
   },
   saveButton: {
-    minHeight: 48,
+    minHeight: s(48),
     marginTop: 25,
+    paddingHorizontal: 12,
+    paddingVertical: 12,
     borderRadius: 8,
     borderWidth: 2,
     borderColor: '#C48D2A',
@@ -617,7 +647,8 @@ const styles = StyleSheet.create({
   saveButtonText: {
     color: '#F3D17A',
     fontFamily: 'Cinzel_700Bold',
-    fontSize: 14,
+    fontSize: f(14),
+    lineHeight: f(19),
     textAlign: 'center',
   },
   countdownRow: {
@@ -630,18 +661,21 @@ const styles = StyleSheet.create({
   countdownLabel: {
     color: '#24180F',
     fontFamily: 'Montserrat_500Medium',
-    fontSize: 13,
+    fontSize: f(13),
+    lineHeight: f(18),
     marginLeft: 8,
   },
   countdown: {
     color: '#16502F',
     fontFamily: 'Montserrat_500Medium',
-    fontSize: 15,
+    fontSize: f(15),
+    lineHeight: f(20),
   },
   deadlineText: {
     color: '#24180F',
     fontFamily: 'Montserrat_500Medium',
-    fontSize: 11,
+    fontSize: f(11),
+    lineHeight: f(16),
     textAlign: 'center',
     marginTop: 12,
   },
